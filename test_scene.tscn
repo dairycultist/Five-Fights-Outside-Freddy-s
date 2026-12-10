@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://2kexpqdryi1j"]
+
+[ext_resource type="Texture2D" uid="uid://bmfn2ks4ehdb3" path="res://debug.png" id="1_uhqqe"]
+[ext_resource type="Script" uid="uid://cegvmo1s1vbtl" path="res://player.gd" id="2_ia1lp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia1lp"]
+shading_mode = 0
+albedo_texture = ExtResource("1_uhqqe")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lxpj2"]
+size = Vector2(20, 20)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lxpj2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxpj2"]
+
+[node name="World" type="Node3D" unique_id=454407769]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1620115000]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1028055874]
+material_override = SubResource("StandardMaterial3D_ia1lp")
+mesh = SubResource("PlaneMesh_lxpj2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2112154524]
+shape = SubResource("WorldBoundaryShape3D_lxpj2")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1458990534]
+script = ExtResource("2_ia1lp")
+
+[node name="CameraRoot" type="Camera3D" parent="Player" unique_id=552245078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1447384639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lxpj2")
