@@ -1,9 +1,12 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const RUN_SPEED = 5.0
+const RUN_ACCEL = 10.0
+const MAX_SPEED = 10.0
+const JUMP_SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.004
 
+var _prone: bool
 var _pitch: float
 
 func _ready() -> void:
@@ -15,21 +18,36 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+	var target_speed: float = max(Vector2(velocity.x, velocity.z).length(), RUN_SPEED)
+	
+	if _prone:
+		$Collider.shape.height = lerp($Collider.shape.height, 1.0, 10.0 * delta)
+		$Collider.position.y = lerp($Collider.position.y, 1.5, 10.0 * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		$Collider.shape.height = lerp($Collider.shape.height, 2.0, 10.0 * delta)
+		$Collider.position.y = lerp($Collider.position.y, 1.0, 10.0 * delta)
+	
+	# TODO jumping dashing you forward closer and closer to the max speed by some const factor
+	
+	velocity.x = lerp(velocity.x, direction.x * target_speed, RUN_ACCEL * delta)
+	velocity.z = lerp(velocity.z, direction.z * target_speed, RUN_ACCEL * delta)
 
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:
+	
+	if event.is_action_pressed("jump"):
+		
+		_prone = true
+		
+		if is_on_floor():
+			velocity.y = JUMP_SPEED
+	
+	elif event.is_action_released("jump"):
+		
+		_prone = false
 	
 	if event.is_action_pressed("pause"):
 		
