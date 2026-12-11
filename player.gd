@@ -23,12 +23,20 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	# punching stuff
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		$PunchAnimator.play("punch")
+	if $PunchAnimator.current_animation == "whiff":
+		
+		if not $PunchAnimator.is_playing():
+			$PunchAnimator.play("idle", 0.02)
 	else:
-		$PunchAnimator.play("idle", 0.1)
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			# TODO check if we're actually hitting something
+			$PunchAnimator.play("punch")
+		else:
+			$PunchAnimator.play("idle", 0.1)
 	
 	# moving stuff
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	
 	velocity += get_gravity() * delta
 	
 	if _prone:
@@ -52,7 +60,6 @@ func _physics_process(delta: float) -> void:
 		$Collider.position.y = lerp($Collider.position.y, 1.0, 10.0 * delta)
 		$KickAnimator.play("end")
 		
-		var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		
 		# determine speed from input
@@ -78,9 +85,16 @@ func _physics_process(delta: float) -> void:
 		
 		move_and_slide()
 	
-	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 20.0 * max(0.0, _speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED), 3.0 * delta)
+	var excess_speed_fac: float = min(1.0, max(0.0, _speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED))
 	
+	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 30.0 * excess_speed_fac, 5.0 * delta)
 	$SpeedLabel.text = str("Speed: ", snapped(_speed, 0.1))
+	
+	# animate camera root with movement wobble
+	if is_on_floor() and not _prone and input_dir:
+		$CameraRoot.position.y = 1.5 + sin(Time.get_ticks_msec() / (80.0 - 30.0 * excess_speed_fac)) * 0.07
+	else:
+		$CameraRoot.position.y = lerp($CameraRoot.position.y, 1.5, 5.0 * delta)
 
 func _input(event: InputEvent) -> void:
 	
