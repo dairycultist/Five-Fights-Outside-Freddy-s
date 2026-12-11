@@ -118,6 +118,16 @@ mesh = SubResource("PlaneMesh_lxpj2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2112154524]
 shape = SubResource("WorldBoundaryShape3D_lxpj2")
 
+[node name="Wall" type="StaticBody3D" parent="." unique_id=634979085]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall" unique_id=1293302839]
+material_override = SubResource("StandardMaterial3D_ia1lp")
+mesh = SubResource("PlaneMesh_lxpj2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=935291465]
+shape = SubResource("WorldBoundaryShape3D_lxpj2")
+
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1458990534]
 script = ExtResource("2_ia1lp")
 
@@ -137,6 +147,9 @@ stretch_mode = 5
 [node name="CameraRoot" type="Camera3D" parent="Player" unique_id=552245078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 fov = 90.0
+
+[node name="KickoffRay" type="RayCast3D" parent="Player/CameraRoot" unique_id=489127073]
+target_position = Vector3(0, 0, -2)
 
 [node name="Collider" type="CollisionShape3D" parent="Player" unique_id=1447384639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

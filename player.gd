@@ -5,9 +5,14 @@ const RUN_ACCEL = 10.0
 const MAX_SPEED = 12.0
 const JUMP_SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.004
+const SPEED_TO_JUMP_INFLUENCE = 0.3 # how much does your current speed influence the resultant speed of a kickjump
+const JUMP_SPEED_INCREASE_WEIGHT = 0.25
 
 var _prone: bool
 var _pitch: float
+var _speed: float
+
+var _air_control_fac: float # between 0 and 1, where 0 means no air control (for right after wall kicks)
 
 func _ready() -> void:
 	
@@ -20,9 +25,14 @@ func _physics_process(delta: float) -> void:
 	
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var target_speed: float = max(Vector2(velocity.x, velocity.z).length(), RUN_SPEED)
+	var target_speed: float
 	
-	print(Vector2(velocity.x, velocity.z).length())
+	if direction:
+		target_speed = max(_speed, RUN_SPEED)
+	else:
+		target_speed = 0
+	
+	_speed = lerp(_speed, target_speed, RUN_ACCEL * delta)
 	
 	if _prone:
 		$Collider.shape.height = lerp($Collider.shape.height, 1.0, 10.0 * delta)
@@ -35,8 +45,18 @@ func _physics_process(delta: float) -> void:
 	
 	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0, 10.0 * delta)
 	
-	velocity.x = lerp(velocity.x, direction.x * target_speed, RUN_ACCEL * delta)
-	velocity.z = lerp(velocity.z, direction.z * target_speed, RUN_ACCEL * delta)
+	print("Speed: ", _speed)
+	
+	# determining planar velocity from input direction and current speed
+	var planar := Vector3(velocity.x, 0.0, velocity.z)
+	
+	if planar.dot(direction) > 0.0:
+		planar = planar.normalized().slerp(direction, RUN_ACCEL * delta) * _speed
+	else:
+		planar = planar.lerp(direction * _speed, RUN_ACCEL * delta)
+	
+	velocity.x = planar.x
+	velocity.z = planar.z
 
 	move_and_slide()
 
@@ -46,22 +66,25 @@ func _input(event: InputEvent) -> void:
 		
 		_prone = true
 		
-		if is_on_floor():
+		if $CameraRoot/KickoffRay.is_colliding() or is_on_floor():
 			
-			velocity.y = JUMP_SPEED
-			
-			# jump-dashes make your velocity go closer and closer to the max speed by some const factor
 			var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 			var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-			var speed := Vector2(velocity.x, velocity.z).length()
 			
-			speed = lerp(speed, MAX_SPEED, 0.15)
+			# jumping make your speed go closer and closer to the max speed by some const factor
+			_speed = lerpf(_speed, MAX_SPEED, JUMP_SPEED_INCREASE_WEIGHT)
 			
-			velocity.x = direction.x * speed
-			velocity.z = direction.z * speed
+			# rotate xz velocity towards normal, unless it's straight up then use move direction
+			if $CameraRoot/KickoffRay.is_colliding() and $CameraRoot/KickoffRay.get_collision_normal() != Vector3.UP:
+				velocity = $CameraRoot/KickoffRay.get_collision_normal() * _speed + Vector3.UP * JUMP_SPEED
+			else:
+				velocity.y = _speed * SPEED_TO_JUMP_INFLUENCE + JUMP_SPEED
+				if direction:
+					velocity.x = direction.x * _speed
+					velocity.z = direction.z * _speed
 			
-			$CameraRoot.fov = 90.0 + 15.0 * speed / MAX_SPEED
-	
+			$CameraRoot.fov = 90.0 + 20.0 * (_speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED)
+		
 	elif event.is_action_released("jump"):
 		
 		_prone = false
