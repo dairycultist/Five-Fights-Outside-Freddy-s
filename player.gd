@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const RUN_SPEED = 5.0
 const RUN_ACCEL = 10.0
+const SLIDE_ACCEL = 2.0
 const MAX_SPEED = 12.0
 const JUMP_SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.004
@@ -10,8 +11,6 @@ const JUMP_SPEED_INCREASE_WEIGHT = 0.25
 var _prone: bool
 var _pitch: float
 var _speed: float
-
-var _air_control_fac: float # between 0 and 1, where 0 means no air control (for right after wall kicks)
 
 func _ready() -> void:
 	
@@ -22,40 +21,51 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var target_speed: float
-	
-	if direction:
-		target_speed = max(_speed, RUN_SPEED)
-	else:
-		target_speed = 0
-	
-	_speed = lerp(_speed, target_speed, RUN_ACCEL * delta)
+	var target_move_direction: Vector3
 	
 	if _prone:
 		$Collider.shape.height = lerp($Collider.shape.height, 1.0, 10.0 * delta)
 		$Collider.position.y = lerp($Collider.position.y, 1.5, 10.0 * delta)
 		$KickAnimator.play("start")
+		
+		# TODO slide on slopes
+		if is_on_floor():
+			_speed = lerp(_speed, 0.0, SLIDE_ACCEL * delta)
+		
+		target_move_direction = Vector3(velocity.x, 0.0, velocity.z).normalized()
+		
 	else:
 		$Collider.shape.height = lerp($Collider.shape.height, 2.0, 10.0 * delta)
 		$Collider.position.y = lerp($Collider.position.y, 1.0, 10.0 * delta)
 		$KickAnimator.play("end")
+		
+		var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+		target_move_direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		
+		# determine speed from input
+		var target_speed: float
+		
+		if target_move_direction:
+			target_speed = max(_speed, RUN_SPEED)
+		else:
+			target_speed = 0
+		
+		_speed = lerp(_speed, target_speed, RUN_ACCEL * delta)
+		
+	# determining planar velocity from direction + current speed
+	var planar := Vector3(velocity.x, 0.0, velocity.z)
+	
+	if planar.dot(target_move_direction) > 0.0:
+		planar = planar.normalized().slerp(target_move_direction, RUN_ACCEL * delta) * _speed
+	else:
+		planar = planar.lerp(target_move_direction * _speed, RUN_ACCEL * delta)
+	
+	velocity.x = planar.x
+	velocity.z = planar.z
 	
 	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0, 10.0 * delta)
 	
 	print("Speed: ", _speed)
-	
-	# determining planar velocity from input direction and current speed
-	var planar := Vector3(velocity.x, 0.0, velocity.z)
-	
-	if planar.dot(direction) > 0.0:
-		planar = planar.normalized().slerp(direction, RUN_ACCEL * delta) * _speed
-	else:
-		planar = planar.lerp(direction * _speed, RUN_ACCEL * delta)
-	
-	velocity.x = planar.x
-	velocity.z = planar.z
 
 	move_and_slide()
 
