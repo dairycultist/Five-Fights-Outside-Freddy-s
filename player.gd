@@ -21,21 +21,23 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
-	var target_move_direction: Vector3
+	velocity += get_gravity() * delta
 	
 	if _prone:
 		$Collider.shape.height = lerp($Collider.shape.height, 1.0, 10.0 * delta)
 		$Collider.position.y = lerp($Collider.position.y, 1.5, 10.0 * delta)
 		$KickAnimator.play("start")
 		
-		# TODO slide on slopes
-		if is_on_floor():
-			_speed = lerp(_speed, 0.0, SLIDE_ACCEL * delta)
+		_speed = Vector2(velocity.x, velocity.z).length()
 		
-		target_move_direction = Vector3(velocity.x, 0.0, velocity.z).normalized()
+		## TODO slide on slopes
+		#if is_on_floor():
+		
+		#lerp(_speed, 0.0, SLIDE_ACCEL * delta)
+		
+		var prev_velocity = velocity
+		move_and_slide()
+		velocity = prev_velocity - prev_velocity.dot(get_floor_normal()) * get_floor_normal()
 		
 	else:
 		$Collider.shape.height = lerp($Collider.shape.height, 2.0, 10.0 * delta)
@@ -43,34 +45,34 @@ func _physics_process(delta: float) -> void:
 		$KickAnimator.play("end")
 		
 		var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-		target_move_direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		
 		# determine speed from input
 		var target_speed: float
 		
-		if target_move_direction:
+		if direction:
 			target_speed = max(_speed, RUN_SPEED)
 		else:
 			target_speed = 0
 		
 		_speed = lerp(_speed, target_speed, RUN_ACCEL * delta)
 		
-	# determining planar velocity from direction + current speed
-	var planar := Vector3(velocity.x, 0.0, velocity.z)
-	
-	if planar.dot(target_move_direction) > 0.1:
-		planar = planar.normalized().slerp(target_move_direction, RUN_ACCEL * delta) * _speed
-	else:
-		planar = planar.lerp(target_move_direction * _speed, RUN_ACCEL * delta)
-	
-	velocity.x = planar.x
-	velocity.z = planar.z
+		# determining planar velocity from direction + current speed
+		var planar := Vector3(velocity.x, 0.0, velocity.z)
+		
+		if planar.dot(direction) > 0.1:
+			planar = planar.normalized().slerp(direction, RUN_ACCEL * delta) * _speed
+		else:
+			planar = planar.lerp(direction * _speed, RUN_ACCEL * delta)
+		
+		velocity.x = planar.x
+		velocity.z = planar.z
+		
+		move_and_slide()
 	
 	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 20.0 * max(0.0, _speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED), 3.0 * delta)
 	
 	$SpeedLabel.text = str("Speed: ", snapped(_speed, 0.1))
-
-	move_and_slide()
 
 func _input(event: InputEvent) -> void:
 	
@@ -84,7 +86,8 @@ func _input(event: InputEvent) -> void:
 			var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 			
 			# every jump makes your speed go closer and closer to the max speed by some const factor
-			_speed = lerpf(_speed, MAX_SPEED, JUMP_SPEED_INCREASE_WEIGHT)
+			if _speed < MAX_SPEED:
+				_speed = lerpf(_speed, MAX_SPEED, JUMP_SPEED_INCREASE_WEIGHT)
 			
 			# your velocity after jumping is determined by if you're kicking off
 			# (and how) or not
@@ -92,7 +95,10 @@ func _input(event: InputEvent) -> void:
 				if $CameraRoot/KickoffRay.get_collision_normal() == Vector3.UP:
 					velocity = Vector3(direction.x, 0.3, direction.z) * _speed
 				else:
-					velocity = $CameraRoot/KickoffRay.get_collision_normal() * _speed
+					velocity = $CameraRoot/KickoffRay.get_collision_normal()
+					velocity.y = 0.0
+					velocity = velocity.normalized() * _speed
+					velocity.y = $CameraRoot/KickoffRay.get_collision_normal().y * _speed
 			else:
 				velocity = Vector3(direction.x, 0.0, direction.z) * _speed
 			
