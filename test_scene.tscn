@@ -157,3 +157,9 @@ shape = SubResource("CapsuleShape3D_lxpj2")
 
 [node name="KickAnimator" type="AnimationPlayer" parent="Player" unique_id=910242743]
 libraries/ = SubResource("AnimationLibrary_coq8p")
+
+[node name="SpeedLabel" type="Label" parent="Player" unique_id=820206352]
+offset_right = 208.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 40
+text = "hi"

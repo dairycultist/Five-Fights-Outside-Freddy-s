@@ -1,12 +1,15 @@
 extends CharacterBody3D
 
-const RUN_SPEED = 5.0
+const RUN_SPEED = 3.5
 const RUN_ACCEL = 10.0
 const SLIDE_ACCEL = 2.0
-const MAX_SPEED = 12.0
+const MAX_SPEED = 8.0
 const JUMP_SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.004
-const JUMP_SPEED_INCREASE_WEIGHT = 0.25
+const JUMP_SPEED_INCREASE_WEIGHT = 0.35
+
+# maybe proning should take a second to come out of to prevent instant direction-changing after a kick,
+# incentivizing smart kicking
 
 var _prone: bool
 var _pitch: float
@@ -55,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	# determining planar velocity from direction + current speed
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
 	
-	if planar.dot(target_move_direction) > 0.0:
+	if planar.dot(target_move_direction) > 0.1:
 		planar = planar.normalized().slerp(target_move_direction, RUN_ACCEL * delta) * _speed
 	else:
 		planar = planar.lerp(target_move_direction * _speed, RUN_ACCEL * delta)
@@ -63,12 +66,9 @@ func _physics_process(delta: float) -> void:
 	velocity.x = planar.x
 	velocity.z = planar.z
 	
-	#$CameraRoot.fov = lerp($CameraRoot.fov, 90.0, 10.0 * delta)
+	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 20.0 * max(0.0, _speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED), 3.0 * delta)
 	
-	
-	$CameraRoot.fov = 90.0 + 20.0 * (_speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED)
-	
-	print("Speed: ", _speed)
+	$SpeedLabel.text = str("Speed: ", snapped(_speed, 0.1))
 
 	move_and_slide()
 
@@ -83,11 +83,11 @@ func _input(event: InputEvent) -> void:
 			var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 			var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 			
-			# jumping make your speed go closer and closer to the max speed by some const factor
+			# every jump makes your speed go closer and closer to the max speed by some const factor
 			_speed = lerpf(_speed, MAX_SPEED, JUMP_SPEED_INCREASE_WEIGHT)
 			
-			# if you're jumping normally, your velocity will simply be (input direction + (0, jump, 0))
-			# otherwise, it will be the (collision normal + (0, jump, 0))
+			# your velocity after jumping is determined by if you're kicking off
+			# (and how) or not
 			if $CameraRoot/KickoffRay.is_colliding():
 				if $CameraRoot/KickoffRay.get_collision_normal() == Vector3.UP:
 					velocity = Vector3(direction.x, 0.3, direction.z) * _speed
@@ -97,6 +97,8 @@ func _input(event: InputEvent) -> void:
 				velocity = Vector3(direction.x, 0.0, direction.z) * _speed
 			
 			velocity.y += JUMP_SPEED
+			
+			move_and_slide() # to update is_on_floor so sliding doesn't drag us frame-one upon jumping
 		
 	elif event.is_action_released("jump"):
 		
