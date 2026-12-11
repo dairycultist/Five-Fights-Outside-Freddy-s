@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://dfnhw0wjcn2ds" path="res://whiff.ogg" id="6_7cbxl"]
 [ext_resource type="AudioStream" uid="uid://dnjxteih5m3in" path="res://punching.ogg" id="7_8pr8v"]
 [ext_resource type="Texture2D" uid="uid://cp74ca71jy40f" path="res://icon.svg" id="8_buypi"]
+[ext_resource type="Script" uid="uid://cl5j0ch8qi312" path="res://enemy.gd" id="8_njel3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia1lp"]
 shading_mode = 0
@@ -472,6 +473,8 @@ target_position = Vector3(0, 0, -2)
 target_position = Vector3(0, 0, -2)
 collision_mask = 2
 hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false
 
 [node name="Collider" type="CollisionShape3D" parent="Player" unique_id=1447384639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -491,20 +494,22 @@ text = "hi"
 
 [node name="WhiffAudio" type="AudioStreamPlayer3D" parent="Player" unique_id=2100424319]
 attenuation_model = 3
+volume_db = -8.0
 
 [node name="PunchingAudio" type="AudioStreamPlayer3D" parent="Player" unique_id=573616046]
 attenuation_model = 3
 
-[node name="Enemy" type="StaticBody3D" parent="." unique_id=1580512038]
+[node name="Enemy" type="Area3D" parent="." unique_id=357560783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.624)
 collision_layer = 2
+script = ExtResource("8_njel3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1348892092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_lxpj2")
 
 [node name="Sprite3D" type="Sprite3D" parent="Enemy" unique_id=995159157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 pixel_size = 0.015625
 billboard = 2
 texture = ExtResource("8_buypi")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=12521485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CylinderShape3D_lxpj2")

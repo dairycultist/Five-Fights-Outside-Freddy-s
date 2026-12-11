@@ -15,9 +15,9 @@ movement:
 	- You slide on the ground, keeping your momentum and accelerating down slopes (but no directional input)
 	- Hitting enemies while prone (and moving at a significant speed) will knock them backwards
 
-here's what I'm thinking for punching: punching while on the ground "charges up" your fists. getting hit loses your charge, and missing loses your charge (a "whiff" with a slip sound effect and a long recovery animation), but if you kick with a charge you unleash damage proportional to the charge (with screen shake and maybe a paused frame), incentivizing you to not just kick all the time
+punching while on the ground "charges up" your fists. getting hit loses your charge, and missing loses your charge (a "whiff" with a slip sound effect and a long recovery animation), the higher your charge the more damage/knockback your kicks do (with screen shake and maybe a paused frame), incentivizing you to not just kick all the time
 
-jump sound, kickoff sound, running sound, punch sound, kick sound, charged kick sound, whiff (slip) sound
+jump sound, kickoff sound, running sound, sliding sound, kick sound, charged kick sound (cymbal crash?)
 
 short sweet maybe hour-long story fps game that uses existing characters cuz it's easier to characterize those and I can put something on my itch page
 

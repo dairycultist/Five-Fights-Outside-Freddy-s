@@ -1,8 +1,9 @@
 extends CharacterBody3D
+class_name Player
 
 const RUN_SPEED = 3.5
 const RUN_ACCEL = 10.0
-const SLIDE_ACCEL = 2.0
+const SLIDE_ACCEL = 1.0
 const MAX_SPEED = 8.0
 const JUMP_SPEED = 5.5
 const MOUSE_SENSITIVITY = 0.004
@@ -15,10 +16,18 @@ const KICKOFF_SPEED_JUMP_WEIGHT = 0.4 # when you kickoff, how much extra jump he
 var _prone: bool
 var _pitch: float
 var _speed: float
+var _punch_cooldown: float
+var _charge_fac: float # between 0,1; at 1 the hands are reddest, the sizzling sound is loudest, and kick damage is highest
 
 func _ready() -> void:
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func kick_enemy(enemy: Node3D):
+	print("kicked: ", enemy)
+
+func punch_enemy(enemy: Node3D):
+	print("punched: ", enemy)
 
 func _physics_process(delta: float) -> void:
 	
@@ -30,12 +39,26 @@ func _physics_process(delta: float) -> void:
 	else:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			
-			if $CameraRoot/PunchRay.is_colliding():
+			if $CameraRoot/PunchRay.is_colliding() and $CameraRoot/PunchRay.get_collider() is Enemy:
 				$PunchAnimator.play("punch")
+				_charge_fac = move_toward(_charge_fac, 1.0, 0.3 * delta)
+				_punch_cooldown -= delta
+				if _punch_cooldown < 0.0:
+					_punch_cooldown = 0.2
+					punch_enemy($CameraRoot/PunchRay.get_collider())
 			else:
 				$PunchAnimator.play("whiff")
+				_charge_fac = 0.0
 		else:
 			$PunchAnimator.play("idle", 0.1)
+			_charge_fac = move_toward(_charge_fac, 0.0, 0.1 * delta)
+	
+	$HandLeft.modulate.g = 1.0 - _charge_fac
+	$HandLeft.modulate.b = 1.0 - _charge_fac
+	$HandRight.modulate.g = 1.0 - _charge_fac
+	$HandRight.modulate.b = 1.0 - _charge_fac
+	$Feet.modulate.g = 1.0 - _charge_fac
+	$Feet.modulate.b = 1.0 - _charge_fac
 	
 	# moving stuff
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
