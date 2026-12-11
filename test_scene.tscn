@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bmfn2ks4ehdb3" path="res://debug.png" id="1_uhqqe"]
 [ext_resource type="Script" uid="uid://cegvmo1s1vbtl" path="res://player.gd" id="2_ia1lp"]
+[ext_resource type="Texture2D" uid="uid://nebqkrlbgwjm" path="res://legs.png" id="3_sasra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia1lp"]
 shading_mode = 0
@@ -15,6 +16,96 @@ size = Vector2(20, 20)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lxpj2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxpj2"]
+
+[sub_resource type="Animation" id="Animation_coq8p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Feet:anchor_top")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Feet:anchor_bottom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_2nij2"]
+resource_name = "end"
+length = 1000.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Feet:anchor_top")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.55, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Feet:anchor_bottom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.5]
+}
+
+[sub_resource type="Animation" id="Animation_sasra"]
+resource_name = "start"
+length = 1000.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Feet:anchor_top")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 0.55]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Feet:anchor_bottom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-1.4901161e-08),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_coq8p"]
+_data = {
+&"RESET": SubResource("Animation_coq8p"),
+&"end": SubResource("Animation_2nij2"),
+&"start": SubResource("Animation_sasra")
+}
 
 [node name="World" type="Node3D" unique_id=454407769]
 
@@ -30,9 +121,26 @@ shape = SubResource("WorldBoundaryShape3D_lxpj2")
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1458990534]
 script = ExtResource("2_ia1lp")
 
+[node name="Feet" type="TextureRect" parent="Player" unique_id=986330523]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -0.00018310547
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 1)
+texture = ExtResource("3_sasra")
+expand_mode = 2
+stretch_mode = 5
+
 [node name="CameraRoot" type="Camera3D" parent="Player" unique_id=552245078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+fov = 90.0
 
 [node name="Collider" type="CollisionShape3D" parent="Player" unique_id=1447384639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_lxpj2")
+
+[node name="KickAnimator" type="AnimationPlayer" parent="Player" unique_id=910242743]
+libraries/ = SubResource("AnimationLibrary_coq8p")
