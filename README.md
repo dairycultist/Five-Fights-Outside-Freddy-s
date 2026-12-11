@@ -17,6 +17,8 @@ movement:
 
 here's what I'm thinking for punching: punching while on the ground "charges up" your fists. getting hit loses your charge, and missing loses your charge (a "whiff" with a slip sound effect and a long recovery animation), but if you kick with a charge you unleash damage proportional to the charge, incentivizing you to not just kick all the time
 
+jump sound, kickoff sound, running sound, punch sound, kick sound, charged kick sound, whiff (slip) sound
+
 short sweet maybe hour-long story fps game that uses existing characters cuz it's easier to characterize those and I can put something on my itch page
 
 doom face in the middle lol

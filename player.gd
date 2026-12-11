@@ -6,7 +6,8 @@ const SLIDE_ACCEL = 2.0
 const MAX_SPEED = 8.0
 const JUMP_SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.004
-const JUMP_SPEED_INCREASE_WEIGHT = 0.35
+const JUMP_SPEED_INCREASE_WEIGHT = 0.35 # when you jump, how much should the speed increase (lerp)
+const KICKOFF_SPEED_JUMP_WEIGHT = 0.3 # when you kickoff, how much extra jump height do you get from speed (lerp)
 
 # maybe proning should take a second to come out of to prevent instant direction-changing after a kick,
 # incentivizing smart kicking
@@ -28,16 +29,16 @@ func _physics_process(delta: float) -> void:
 		$Collider.position.y = lerp($Collider.position.y, 1.5, 10.0 * delta)
 		$KickAnimator.play("start")
 		
-		_speed = Vector2(velocity.x, velocity.z).length()
-		
-		## TODO slide on slopes
-		#if is_on_floor():
-		
-		#lerp(_speed, 0.0, SLIDE_ACCEL * delta)
-		
+		# slide on slopes
 		var prev_velocity = velocity
 		move_and_slide()
 		velocity = prev_velocity - prev_velocity.dot(get_floor_normal()) * get_floor_normal()
+		
+		# drag
+		if is_on_floor() and get_floor_normal() == Vector3.UP:
+			velocity = lerp(velocity.length(), 0.0, SLIDE_ACCEL * delta) * velocity.normalized()
+		
+		_speed = Vector2(velocity.x, velocity.z).length()
 		
 	else:
 		$Collider.shape.height = lerp($Collider.shape.height, 2.0, 10.0 * delta)
@@ -93,12 +94,12 @@ func _input(event: InputEvent) -> void:
 			# (and how) or not
 			if $CameraRoot/KickoffRay.is_colliding():
 				if $CameraRoot/KickoffRay.get_collision_normal() == Vector3.UP:
-					velocity = Vector3(direction.x, 0.3, direction.z) * _speed
+					velocity = Vector3(direction.x, KICKOFF_SPEED_JUMP_WEIGHT, direction.z) * _speed
 				else:
 					velocity = $CameraRoot/KickoffRay.get_collision_normal()
 					velocity.y = 0.0
 					velocity = velocity.normalized() * _speed
-					velocity.y = $CameraRoot/KickoffRay.get_collision_normal().y * _speed
+					velocity.y = $CameraRoot/KickoffRay.get_collision_normal().y * KICKOFF_SPEED_JUMP_WEIGHT * _speed
 			else:
 				velocity = Vector3(direction.x, 0.0, direction.z) * _speed
 			
