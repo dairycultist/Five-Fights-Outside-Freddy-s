@@ -2,11 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bmfn2ks4ehdb3" path="res://debug.png" id="1_uhqqe"]
 [ext_resource type="Script" uid="uid://cegvmo1s1vbtl" path="res://player.gd" id="2_ia1lp"]
-[ext_resource type="Texture2D" uid="uid://nebqkrlbgwjm" path="res://legs.png" id="3_sasra"]
 [ext_resource type="Texture2D" uid="uid://818ys52ynf8r" path="res://hand_idle.png" id="4_coq8p"]
-[ext_resource type="Texture2D" uid="uid://dx0eybdjmj33s" path="res://hand_hit.png" id="5_2nij2"]
-[ext_resource type="AudioStream" uid="uid://dfnhw0wjcn2ds" path="res://whiff.ogg" id="6_7cbxl"]
-[ext_resource type="AudioStream" uid="uid://dnjxteih5m3in" path="res://punching.ogg" id="7_8pr8v"]
 [ext_resource type="Texture2D" uid="uid://cp74ca71jy40f" path="res://icon.svg" id="8_buypi"]
 [ext_resource type="Script" uid="uid://cl5j0ch8qi312" path="res://enemy.gd" id="8_njel3"]
 
@@ -17,365 +13,11 @@ uv1_triplanar = true
 texture_filter = 0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_lxpj2"]
-size = Vector2(20, 20)
+size = Vector2(50, 50)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lxpj2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxpj2"]
-
-[sub_resource type="Animation" id="Animation_coq8p"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Feet:offset_transform_position_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Feet:offset_transform_scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_2nij2"]
-resource_name = "end"
-length = 1000.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Feet:offset_transform_position_ratio")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.73333335),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_sasra"]
-resource_name = "start"
-length = 1000.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Feet:offset_transform_position_ratio")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.03333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 1), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Feet:offset_transform_scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03333334, 0.06666668),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_coq8p"]
-_data = {
-&"RESET": SubResource("Animation_coq8p"),
-&"end": SubResource("Animation_2nij2"),
-&"start": SubResource("Animation_sasra")
-}
-
-[sub_resource type="Animation" id="Animation_7cbxl"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0.2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0.2)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("HandLeft:texture")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("4_coq8p")]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("HandRight:texture")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("4_coq8p")]
-}
-
-[sub_resource type="Animation" id="Animation_8pr8v"]
-resource_name = "idle"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0.2), Vector2(0, 0.15)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0.2), Vector2(0, 0.15)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("HandRight:texture")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.20000002, 0.30000004, 0.4, 0.5, 0.59999996, 0.7, 0.7999999, 0.8999999, 0.9999998),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p")]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("HandLeft:texture")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.79999995, 0.9, 0.9999999),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p")]
-}
-tracks/4/type = "audio"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("PunchingAudio")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": null
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/4/use_blend = true
-
-[sub_resource type="Animation" id="Animation_buypi"]
-resource_name = "punch"
-length = 2.8000000000000003
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.16666667, 0.2, 0.23333333, 0.36666667, 0.4, 0.43333334, 0.5666667, 0.6, 0.6333334, 0.7666667, 0.8, 0.8333334, 0.9666667, 1, 1.0333333, 1.1666666, 1.2, 1.2333333, 1.3666667, 1.4, 1.4333333, 1.5666666, 1.6, 1.6333333, 1.7666667, 1.8, 1.8333333, 1.9666667, 2, 2.0333333, 2.1666667, 2.2, 2.2333333, 2.3666668, 2.4, 2.4333334, 2.5666668, 2.6, 2.6333332, 2.7666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2), Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.06666667, 0.09807161, 0.13333334, 0.26666668, 0.29807162, 0.33333334, 0.46666667, 0.49807164, 0.5333333, 0.6666667, 0.69807166, 0.73333335, 0.8666667, 0.89807165, 0.9333334, 1.0666667, 1.0980716, 1.1333333, 1.2666668, 1.2980716, 1.3333334, 1.4666667, 1.4980716, 1.5333333, 1.6666667, 1.6980717, 1.7333333, 1.8666666, 1.8980715, 1.9333334, 2.0666666, 2.0980716, 2.1333334, 2.2666667, 2.2980716, 2.3333335, 2.4666667, 2.4980717, 2.5333335, 2.6666665, 2.6980715, 2.7333333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3), Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("HandLeft:texture")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.16666667, 0.2, 0.23333333, 0.36666667, 0.4, 0.43333334, 0.5666667, 0.6, 0.6333334, 0.7666667, 0.8, 0.8333334, 0.9666667, 1, 1.0333333, 1.1666666, 1.2, 1.2333333, 1.3666667, 1.4, 1.4333333, 1.5666666, 1.6, 1.6333333, 1.7666667, 1.8, 1.8333333, 1.9666667, 2, 2.0333333, 2.1666667, 2.2, 2.2333333, 2.3666668, 2.4, 2.4333334, 2.5666668, 2.6, 2.6333332, 2.7666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2")]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("HandRight:texture")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.5333333, 0.6, 0.6666667, 0.73333335, 0.8, 0.8666667, 0.9333334, 1, 1.0666667, 1.1333333, 1.2, 1.2666668, 1.3333334, 1.4, 1.4666667, 1.5333333, 1.6, 1.6666667, 1.7333333, 1.8, 1.8666666, 1.9333334, 2, 2.0666666, 2.1333334, 2.2, 2.2666667, 2.3333335, 2.4, 2.4666667, 2.5333335, 2.6, 2.6666665, 2.7333333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p")]
-}
-tracks/4/type = "audio"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("PunchingAudio")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("7_8pr8v")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/4/use_blend = true
-
-[sub_resource type="Animation" id="Animation_njel3"]
-resource_name = "whiff"
-length = 0.7
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.56666666),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0.25, -0.2), Vector2(0.45, -0.1), Vector2(0, 0.2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0.2)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("HandLeft:texture")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.13333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("5_2nij2"), ExtResource("4_coq8p")]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("HandRight:texture")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("4_coq8p")]
-}
-tracks/4/type = "audio"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("WhiffAudio")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("6_7cbxl")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/4/use_blend = true
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("PunchingAudio")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": null
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/5/use_blend = true
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_buypi"]
-_data = {
-&"RESET": SubResource("Animation_7cbxl"),
-&"idle": SubResource("Animation_8pr8v"),
-&"punch": SubResource("Animation_buypi"),
-&"whiff": SubResource("Animation_njel3")
-}
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_lxpj2"]
 radius = 1.0
@@ -402,7 +44,7 @@ mesh = SubResource("PlaneMesh_lxpj2")
 shape = SubResource("WorldBoundaryShape3D_lxpj2")
 
 [node name="Slope" type="StaticBody3D" parent="." unique_id=1425021436]
-transform = Transform3D(0.7071068, 0.7071067, 0, -0.7071067, 0.7071068, 0, 0, 0, 1, -10, 0, 0)
+transform = Transform3D(0.7071068, 0.7071067, 0, -0.7071067, 0.7071068, 0, 0, 0, 1, -25, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Slope" unique_id=576889218]
 material_override = SubResource("StandardMaterial3D_ia1lp")
@@ -416,20 +58,6 @@ floor_constant_speed = true
 floor_max_angle = 1.0471976
 script = ExtResource("2_ia1lp")
 
-[node name="Feet" type="TextureRect" parent="Player" unique_id=986330523]
-anchors_preset = -1
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = -0.00018310547
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 1)
-offset_transform_enabled = true
-texture = ExtResource("3_sasra")
-expand_mode = 2
-stretch_mode = 5
-
 [node name="HandLeft" type="TextureRect" parent="Player" unique_id=1084141223]
 anchors_preset = -1
 anchor_top = 0.5
@@ -440,7 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 1)
 offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0, 0.2)
+offset_transform_position_ratio = Vector2(0, 0.4)
 texture = ExtResource("4_coq8p")
 expand_mode = 2
 stretch_mode = 5
@@ -456,7 +84,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 1)
 offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0, 0.2)
+offset_transform_position_ratio = Vector2(0, 0.4)
 texture = ExtResource("4_coq8p")
 expand_mode = 2
 stretch_mode = 5
@@ -466,38 +94,15 @@ flip_h = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 fov = 90.0
 
-[node name="KickoffRay" type="RayCast3D" parent="Player/CameraRoot" unique_id=489127073]
-target_position = Vector3(0, 0, -2)
-
-[node name="PunchRay" type="RayCast3D" parent="Player/CameraRoot" unique_id=1671109631]
-target_position = Vector3(0, 0, -2)
-collision_mask = 2
-hit_from_inside = true
-collide_with_areas = true
-collide_with_bodies = false
-
 [node name="Collider" type="CollisionShape3D" parent="Player" unique_id=1447384639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_lxpj2")
-
-[node name="KickAnimator" type="AnimationPlayer" parent="Player" unique_id=910242743]
-libraries/ = SubResource("AnimationLibrary_coq8p")
-
-[node name="PunchAnimator" type="AnimationPlayer" parent="Player" unique_id=203178081]
-libraries/ = SubResource("AnimationLibrary_buypi")
 
 [node name="SpeedLabel" type="Label" parent="Player" unique_id=820206352]
 offset_right = 208.0
 offset_bottom = 127.0
 theme_override_font_sizes/font_size = 40
 text = "hi"
-
-[node name="WhiffAudio" type="AudioStreamPlayer3D" parent="Player" unique_id=2100424319]
-attenuation_model = 3
-volume_db = -8.0
-
-[node name="PunchingAudio" type="AudioStreamPlayer3D" parent="Player" unique_id=573616046]
-attenuation_model = 3
 
 [node name="Enemy" type="Area3D" parent="." unique_id=357560783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.624)
