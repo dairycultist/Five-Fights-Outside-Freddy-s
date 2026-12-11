@@ -29,8 +29,11 @@ func _physics_process(delta: float) -> void:
 			$PunchAnimator.play("idle", 0.02)
 	else:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			# TODO check if we're actually hitting something
-			$PunchAnimator.play("punch")
+			
+			if $CameraRoot/PunchRay.is_colliding():
+				$PunchAnimator.play("punch")
+			else:
+				$PunchAnimator.play("whiff")
 		else:
 			$PunchAnimator.play("idle", 0.1)
 	
