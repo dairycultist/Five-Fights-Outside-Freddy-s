@@ -5,7 +5,6 @@ const RUN_ACCEL = 10.0
 const MAX_SPEED = 12.0
 const JUMP_SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.004
-const SPEED_TO_JUMP_INFLUENCE = 0.3 # how much does your current speed influence the resultant speed of a kickjump
 const JUMP_SPEED_INCREASE_WEIGHT = 0.25
 
 var _prone: bool
@@ -74,14 +73,10 @@ func _input(event: InputEvent) -> void:
 			# jumping make your speed go closer and closer to the max speed by some const factor
 			_speed = lerpf(_speed, MAX_SPEED, JUMP_SPEED_INCREASE_WEIGHT)
 			
-			# rotate xz velocity towards normal, unless it's straight up then use move direction
-			if $CameraRoot/KickoffRay.is_colliding() and $CameraRoot/KickoffRay.get_collision_normal() != Vector3.UP:
-				velocity = $CameraRoot/KickoffRay.get_collision_normal() * _speed + Vector3.UP * JUMP_SPEED
-			else:
-				velocity.y = _speed * SPEED_TO_JUMP_INFLUENCE + JUMP_SPEED
-				if direction:
-					velocity.x = direction.x * _speed
-					velocity.z = direction.z * _speed
+			# if you're jumping normally, your velocity will simply be (input direction + (0, jump, 0))
+			# otherwise, it will be the (collision normal + (0, jump, 0))
+			velocity = ($CameraRoot/KickoffRay.get_collision_normal() if $CameraRoot/KickoffRay.is_colliding() else Vector3(direction.x, 0.0, direction.z)) * _speed
+			velocity.y += JUMP_SPEED
 			
 			$CameraRoot.fov = 90.0 + 20.0 * (_speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED)
 		
