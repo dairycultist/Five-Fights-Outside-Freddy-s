@@ -63,7 +63,10 @@ func _physics_process(delta: float) -> void:
 	velocity.x = planar.x
 	velocity.z = planar.z
 	
-	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0, 10.0 * delta)
+	#$CameraRoot.fov = lerp($CameraRoot.fov, 90.0, 10.0 * delta)
+	
+	
+	$CameraRoot.fov = 90.0 + 20.0 * (_speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED)
 	
 	print("Speed: ", _speed)
 
@@ -85,10 +88,15 @@ func _input(event: InputEvent) -> void:
 			
 			# if you're jumping normally, your velocity will simply be (input direction + (0, jump, 0))
 			# otherwise, it will be the (collision normal + (0, jump, 0))
-			velocity = ($CameraRoot/KickoffRay.get_collision_normal() if $CameraRoot/KickoffRay.is_colliding() else Vector3(direction.x, 0.0, direction.z)) * _speed
-			velocity.y += JUMP_SPEED
+			if $CameraRoot/KickoffRay.is_colliding():
+				if $CameraRoot/KickoffRay.get_collision_normal() == Vector3.UP:
+					velocity = Vector3(direction.x, 0.3, direction.z) * _speed
+				else:
+					velocity = $CameraRoot/KickoffRay.get_collision_normal() * _speed
+			else:
+				velocity = Vector3(direction.x, 0.0, direction.z) * _speed
 			
-			$CameraRoot.fov = 90.0 + 20.0 * (_speed - RUN_SPEED) / (MAX_SPEED - RUN_SPEED)
+			velocity.y += JUMP_SPEED
 		
 	elif event.is_action_released("jump"):
 		
