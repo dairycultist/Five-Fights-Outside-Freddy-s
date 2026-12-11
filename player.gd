@@ -4,10 +4,10 @@ const RUN_SPEED = 3.5
 const RUN_ACCEL = 10.0
 const SLIDE_ACCEL = 2.0
 const MAX_SPEED = 8.0
-const JUMP_SPEED = 4.5
+const JUMP_SPEED = 5.5
 const MOUSE_SENSITIVITY = 0.004
 const JUMP_SPEED_INCREASE_WEIGHT = 0.35 # when you jump, how much should the speed increase (lerp)
-const KICKOFF_SPEED_JUMP_WEIGHT = 0.3 # when you kickoff, how much extra jump height do you get from speed (lerp)
+const KICKOFF_SPEED_JUMP_WEIGHT = 0.4 # when you kickoff, how much extra jump height do you get from speed (lerp)
 
 # maybe proning should take a second to come out of to prevent instant direction-changing after a kick,
 # incentivizing smart kicking
@@ -22,6 +22,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	# punching stuff
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		$PunchAnimator.play("punch")
+	else:
+		$PunchAnimator.play("idle", 0.1)
+	
+	# moving stuff
 	velocity += get_gravity() * delta
 	
 	if _prone:

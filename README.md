@@ -6,16 +6,16 @@ quirky and short and fun
 
 movement:
 - Snappy but not extremely fast movement (since aiming)
-- Running won't accelerate you beyond your run speed, but won't decelerate you to it either, so dashing can let you build up speed
+- Running won't accelerate you beyond your run speed, but won't decelerate you to it either, so dashing/sliding can let you build up speed
 - Jumping visually kicks your legs forward
+	- Jumping increases your speed, like a dash
 	- Looking down makes you jump much higher
 	- Jumping while near + looking at a wall will kick you off of it (same as the ground; a cool dust ring effect too yes)
-	- Looking forward while moving forward makes you immediately jump in that direction, overriding your momentum. good as an attack, a dodge, and a movement ability
 - Holding space after jumping keeps your legs out prone
-	- You slide on the ground (no running), keeping your momentum and accelerating down slopes
-	- Hitting enemies while prone (and moving at a significant speed) will knock them backwards all satisfying and juicy-like, with screen shake and maybe a paused frame
+	- You slide on the ground, keeping your momentum and accelerating down slopes (but no directional input)
+	- Hitting enemies while prone (and moving at a significant speed) will knock them backwards
 
-here's what I'm thinking for punching: punching while on the ground "charges up" your fists. getting hit loses your charge, and missing loses your charge (a "whiff" with a slip sound effect and a long recovery animation), but if you kick with a charge you unleash damage proportional to the charge, incentivizing you to not just kick all the time
+here's what I'm thinking for punching: punching while on the ground "charges up" your fists. getting hit loses your charge, and missing loses your charge (a "whiff" with a slip sound effect and a long recovery animation), but if you kick with a charge you unleash damage proportional to the charge (with screen shake and maybe a paused frame), incentivizing you to not just kick all the time
 
 jump sound, kickoff sound, running sound, punch sound, kick sound, charged kick sound, whiff (slip) sound
 

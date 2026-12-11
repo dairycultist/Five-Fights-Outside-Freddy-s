@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bmfn2ks4ehdb3" path="res://debug.png" id="1_uhqqe"]
 [ext_resource type="Script" uid="uid://cegvmo1s1vbtl" path="res://player.gd" id="2_ia1lp"]
 [ext_resource type="Texture2D" uid="uid://nebqkrlbgwjm" path="res://legs.png" id="3_sasra"]
+[ext_resource type="Texture2D" uid="uid://818ys52ynf8r" path="res://hand_idle.png" id="4_coq8p"]
+[ext_resource type="Texture2D" uid="uid://dx0eybdjmj33s" path="res://hand_hit.png" id="5_2nij2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia1lp"]
 shading_mode = 0
@@ -22,26 +24,26 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Feet:anchor_top")
+tracks/0/path = NodePath("Feet:offset_transform_position_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.5]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Feet:anchor_bottom")
+tracks/1/path = NodePath("Feet:offset_transform_scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.0]
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_2nij2"]
@@ -50,26 +52,14 @@ length = 1000.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Feet:anchor_top")
+tracks/0/path = NodePath("Feet:offset_transform_position_ratio")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.73333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.55, 1.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Feet:anchor_bottom")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.0, 1.5]
+"values": [Vector2(0, 0), Vector2(0, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_sasra"]
@@ -78,26 +68,26 @@ length = 1000.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Feet:anchor_top")
+tracks/0/path = NodePath("Feet:offset_transform_position_ratio")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.09999999),
+"times": PackedFloat32Array(0, 0.03333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.5, 0.55]
+"values": [Vector2(0, 1), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Feet:anchor_bottom")
-tracks/1/interp = 2
+tracks/1/path = NodePath("Feet:offset_transform_scale")
+tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-1.4901161e-08),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.03333334, 0.06666668),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [1.0]
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_coq8p"]
@@ -105,6 +95,222 @@ _data = {
 &"RESET": SubResource("Animation_coq8p"),
 &"end": SubResource("Animation_2nij2"),
 &"start": SubResource("Animation_sasra")
+}
+
+[sub_resource type="Animation" id="Animation_7cbxl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HandLeft:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_coq8p")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HandRight:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_coq8p")]
+}
+
+[sub_resource type="Animation" id="Animation_8pr8v"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0.2), Vector2(0, 0.15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0.2), Vector2(0, 0.15)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HandRight:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.20000002, 0.30000004, 0.4, 0.5, 0.59999996, 0.7, 0.7999999, 0.8999999, 0.9999998),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HandLeft:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.79999995, 0.9, 0.9999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p"), ExtResource("4_coq8p")]
+}
+
+[sub_resource type="Animation" id="Animation_buypi"]
+resource_name = "punch"
+length = 0.19999999999999998
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, -0.2), Vector2(0.2, 0.3), Vector2(0, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333333, 0.09807161, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0.2), Vector2(-0.25, -0.2), Vector2(-0.2, 0.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HandLeft:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_2nij2"), ExtResource("4_coq8p"), ExtResource("5_2nij2")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HandRight:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_coq8p"), ExtResource("5_2nij2"), ExtResource("4_coq8p")]
+}
+
+[sub_resource type="Animation" id="Animation_njel3"]
+resource_name = "whiff"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HandLeft:offset_transform_position_ratio")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, -0.2), Vector2(0.45, -0.1), Vector2(0, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HandRight:offset_transform_position_ratio")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HandLeft:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("5_2nij2"), ExtResource("4_coq8p")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HandRight:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_coq8p")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_buypi"]
+_data = {
+&"RESET": SubResource("Animation_7cbxl"),
+&"idle": SubResource("Animation_8pr8v"),
+&"punch": SubResource("Animation_buypi"),
+&"whiff": SubResource("Animation_njel3")
 }
 
 [node name="World" type="Node3D" unique_id=454407769]
@@ -151,9 +357,42 @@ offset_bottom = -0.00018310547
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 1)
+offset_transform_enabled = true
 texture = ExtResource("3_sasra")
 expand_mode = 2
 stretch_mode = 5
+
+[node name="HandLeft" type="TextureRect" parent="Player" unique_id=1084141223]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_bottom = -0.00018310547
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 1)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.2)
+texture = ExtResource("4_coq8p")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="HandRight" type="TextureRect" parent="Player" unique_id=642994487]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -0.00018310547
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 1)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.2)
+texture = ExtResource("4_coq8p")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
 
 [node name="CameraRoot" type="Camera3D" parent="Player" unique_id=552245078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -168,6 +407,9 @@ shape = SubResource("CapsuleShape3D_lxpj2")
 
 [node name="KickAnimator" type="AnimationPlayer" parent="Player" unique_id=910242743]
 libraries/ = SubResource("AnimationLibrary_coq8p")
+
+[node name="PunchAnimator" type="AnimationPlayer" parent="Player" unique_id=203178081]
+libraries/ = SubResource("AnimationLibrary_buypi")
 
 [node name="SpeedLabel" type="Label" parent="Player" unique_id=820206352]
 offset_right = 208.0
