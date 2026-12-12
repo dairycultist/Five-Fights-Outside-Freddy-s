@@ -76,16 +76,14 @@ func _physics_process(delta: float) -> void:
 	const jump_anim_speed := 0.15
 	var jump_anim_fac := jump_anim_speed * jump_anim / (jump_anim_speed * jump_anim + 1.0)
 	
-	$HandLeft.offset_transform_position_ratio.x  -= (1.0 - _grounded_fac) * 0.1
-	$HandLeft.offset_transform_position_ratio.y  += (1.0 - _grounded_fac) * 0.3 + 0.3 * is_jump - sqrt(jump_anim_fac) * 2.0
-	$HandRight.offset_transform_position_ratio.x += (1.0 - _grounded_fac) * 0.1
-	$HandRight.offset_transform_position_ratio.y += (1.0 - _grounded_fac) * 0.3 + 0.3 * is_jump - sqrt(jump_anim_fac) * 2.0
+	$HandLeft.offset_transform_position_ratio.y  += (1.0 - _grounded_fac) * 0.4 + 0.3 * is_jump - sqrt(jump_anim_fac) * 2.0
+	$HandRight.offset_transform_position_ratio.y += (1.0 - _grounded_fac) * 0.4 + 0.3 * is_jump - sqrt(jump_anim_fac) * 2.0
 	
-	$HandLeft.offset_transform_position_ratio.x += (sin(jump_anim * 4.0) + 1.0) * 0.6 * jump_anim_fac
-	$HandLeft.offset_transform_position_ratio.y -= (cos(jump_anim * 4.0) + 1.0) * 0.6 * jump_anim_fac
-	$HandLeft.offset_transform_rotation         += (sin(jump_anim * 4.0) + 1.0) * 0.9 * jump_anim_fac
-	$HandRight.offset_transform_position_ratio.x -= (cos(jump_anim * 4.0) + 1.0) * 0.6 * jump_anim_fac
-	$HandRight.offset_transform_position_ratio.y += (sin(jump_anim * 4.0) - 1.0) * 0.6 * jump_anim_fac
+	$HandLeft.offset_transform_position_ratio.x  += sin(jump_anim * 4.0) * 0.6 * jump_anim_fac
+	$HandLeft.offset_transform_position_ratio.y  -= cos(jump_anim * 4.0) * 0.6 * jump_anim_fac
+	$HandLeft.offset_transform_rotation          += (sin(jump_anim * 4.0) + 1.0) * 0.9 * jump_anim_fac
+	$HandRight.offset_transform_position_ratio.x -= cos(jump_anim * 4.0) * 0.6 * jump_anim_fac
+	$HandRight.offset_transform_position_ratio.y += sin(jump_anim * 4.0) * 0.6 * jump_anim_fac
 	$HandRight.offset_transform_rotation         -= (cos(jump_anim * 4.0) + 1.0) * 0.9 * jump_anim_fac
 	
 	# animate camera fov + run bobbing
