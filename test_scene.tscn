@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cegvmo1s1vbtl" path="res://player.gd" id="2_ia1lp"]
 [ext_resource type="Texture2D" uid="uid://818ys52ynf8r" path="res://hand_idle.png" id="4_coq8p"]
 [ext_resource type="Texture2D" uid="uid://cp74ca71jy40f" path="res://icon.svg" id="8_buypi"]
-[ext_resource type="Script" uid="uid://cl5j0ch8qi312" path="res://enemy.gd" id="8_njel3"]
+[ext_resource type="Script" uid="uid://cl5j0ch8qi312" path="res://npc.gd" id="8_njel3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia1lp"]
 shading_mode = 0
@@ -18,6 +18,8 @@ size = Vector2(50, 50)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lxpj2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxpj2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lxpj2"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_lxpj2"]
 radius = 1.0
@@ -98,16 +100,27 @@ fov = 90.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_lxpj2")
 
-[node name="Enemy" type="Area3D" parent="." unique_id=357560783]
+[node name="Collider4NPC" type="Area3D" parent="Player" unique_id=1075630862]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Collider" type="CollisionShape3D" parent="Player/Collider4NPC" unique_id=1179571890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+shape = SubResource("SphereShape3D_lxpj2")
+
+[node name="NPC" type="Area3D" parent="." unique_id=357560783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.624)
 collision_layer = 2
+collision_mask = 2
+monitorable = false
 script = ExtResource("8_njel3")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1348892092]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC" unique_id=1348892092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_lxpj2")
 
-[node name="Sprite3D" type="Sprite3D" parent="Enemy" unique_id=995159157]
+[node name="Sprite3D" type="Sprite3D" parent="NPC" unique_id=995159157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 pixel_size = 0.015625
 billboard = 2

@@ -4,21 +4,6 @@ story-based linear first person beat-em-up with physics-y movement
 
 quirky and short and fun
 
-movement:
-- Snappy but not extremely fast movement (since aiming)
-- Running won't accelerate you beyond your run speed, but won't decelerate you to it either, so dashing/sliding can let you build up speed
-- Jumping visually kicks your legs forward
-	- Jumping increases your speed, like a dash
-	- Looking down makes you jump much higher
-	- Jumping while near + looking at a wall will kick you off of it (same as the ground; a cool dust ring effect too yes)
-- Holding space after jumping keeps your legs out prone
-	- You slide on the ground, keeping your momentum and accelerating down slopes (but no directional input)
-	- Hitting enemies while prone (and moving at a significant speed) will knock them backwards
-
-punching while on the ground "charges up" your fists. getting hit loses your charge, and missing loses your charge (a "whiff" with a slip sound effect and a long recovery animation), the higher your charge the more damage/knockback your kicks do (with screen shake and maybe a paused frame), incentivizing you to not just kick all the time
-
-jump sound, kickoff sound, running sound, sliding sound, kick sound, charged kick sound (cymbal crash?)
-
 short sweet maybe hour-long story fps game that uses existing characters cuz it's easier to characterize those and I can put something on my itch page
 
 doom face in the middle lol

@@ -18,11 +18,16 @@ var _anim_t: float
 var _grounded_fac: float
 var _smoothed_direction: Vector3
 
+# the punch button is also the interact button and the kick button (for if you're both airborne and moving quite fast)
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func kick_enemy(enemy: Node3D):
-	print("kicked: ", enemy)
+func register_nearby_npc(enemy: NPC):
+	print("registered: ", enemy)
+
+func deregister_nearby_npc(enemy: NPC):
+	print("deregistered: ", enemy)
 
 func _physics_process(delta: float) -> void:
 	
