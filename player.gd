@@ -1,13 +1,16 @@
 extends CharacterBody3D
 class_name Player
 
-const RUN_ACCEL = 3.0
-const MAX_SPEED = 8.0
+const WALK_ACCEL = 8.0
+const WALK_SPEED = 3.5
+
+const RUN_ACCEL = 1.5
+const RUN_SPEED = 9.0
+
 const JUMP_SPEED = 5.5
 const MOUSE_SENSITIVITY = 0.004
 
 var _pitch: float
-var _planar: Vector3
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -23,36 +26,39 @@ func _physics_process(delta: float) -> void:
 	# accelerate towards input direction
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		
-	if _planar.dot(direction) > 0.1:
-		_planar = _planar.slerp(direction, RUN_ACCEL * delta)
-	else:
-		_planar = _planar.lerp(direction, RUN_ACCEL * delta)
+	var planar := Vector3(velocity.x, 0.0, velocity.z)
 	
-	var target_speed: float = lerp(Vector3(velocity.x, 0, velocity.z).length(), MAX_SPEED if input_dir else 0.0, RUN_ACCEL * delta)
+	if input_dir:
+		if Input.is_action_pressed("sliprunning"):
+			planar = planar.slerp(direction * RUN_SPEED, RUN_ACCEL * delta)
+		else:
+			planar = planar.lerp(direction * WALK_SPEED, WALK_ACCEL * delta)
+	elif is_on_floor():
+		planar = planar.lerp(Vector3.ZERO, WALK_ACCEL * delta)
 	
-	velocity.x = _planar.x * target_speed
-	velocity.z = _planar.z * target_speed
+	velocity.x = planar.x
+	velocity.z = planar.z
 	
 	# slide on slopes
 	var prev_velocity = velocity
 	move_and_slide()
 	velocity = prev_velocity - prev_velocity.dot(get_floor_normal()) * get_floor_normal()
 	
-	var speed_fac: float = min(1.0, max(0.0, Vector2(velocity.x, velocity.z).length()) / (MAX_SPEED))
+	# visual stuff
+	var speed_fac: float = min(1.0, max(0.0, Vector2(velocity.x, velocity.z).length()) / RUN_SPEED)
 	
-	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 30.0 * speed_fac, 5.0 * delta)
+	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 40.0 * speed_fac, 5.0 * delta)
 	$SpeedLabel.text = str("Speed: ", snapped(Vector2(velocity.x, velocity.z).length(), 0.1))
 	
-	# lean into turns
-	var turning := transform.basis.x.dot(_planar) * 0.2 * speed_fac
+	# visually lean into turns, putting hands down on ground and stuff
+	var turning := transform.basis.x.dot(planar.normalized()) * 0.2 * speed_fac if Input.is_action_pressed("sliprunning") else 0.0
 	
 	$HandLeft.offset_transform_position_ratio.x = turning * 1.2
-	$HandLeft.offset_transform_position_ratio.y = 0.4 - turning * (1.4 if turning > 0.0 else 0.8)
+	$HandLeft.offset_transform_position_ratio.y = 0.4 - turning * (1.5 if turning < 0.0 else 0.5)
 	$HandLeft.offset_transform_rotation = min(0.0, turning * 4.0)
 	
 	$HandRight.offset_transform_position_ratio.x = turning * 1.2
-	$HandRight.offset_transform_position_ratio.y = 0.4 + turning * (1.4 if turning < 0.0 else 0.8)
+	$HandRight.offset_transform_position_ratio.y = 0.4 + turning * (1.5 if turning > 0.0 else 0.5)
 	$HandRight.offset_transform_rotation = max(0.0, turning * 4.0)
 	
 	$CameraRoot.rotation.z = turning
