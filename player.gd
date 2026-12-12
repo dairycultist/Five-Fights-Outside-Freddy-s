@@ -98,13 +98,14 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("jump"):
 		
-		velocity.y += JUMP_SPEED
+		if is_on_floor():
+			velocity.y = JUMP_SPEED
 	
-	if event.is_action_pressed("pause"):
+	elif event.is_action_pressed("pause"):
 		
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE\
-							if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED\
-						else Input.MOUSE_MODE_CAPTURED
+			if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED\
+			else Input.MOUSE_MODE_CAPTURED
 	
 	elif event is InputEventMouseMotion:
 		
