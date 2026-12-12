@@ -4,7 +4,7 @@ class_name Player
 const HAND_IDLE = preload("res://hand_idle.png")
 const HAND_SLIDE = preload("res://hand_slide.png")
 
-const WALK_ACCEL = 8.0
+const WALK_ACCEL = 3.0
 const WALK_SPEED = 3.5
 
 const RUN_ACCEL = 1.2
@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		_smoothed_direction = _smoothed_direction.lerp(direction, 8.0 * delta)
 	
-	var running_fac: float = clamp(planar.normalized().dot(_smoothed_direction) * 1.1 - 0.1, 0.0, 1.0) * clamp((planar.length() + 0.5 - WALK_SPEED) / (RUN_SPEED - WALK_SPEED), 0.0, 1.0)
+	var running_fac: float = clamp(planar.normalized().dot(_smoothed_direction) * 1.3 - 0.3, 0.0, 1.0) * clamp((planar.length() + 0.5 - WALK_SPEED) / (RUN_SPEED - WALK_SPEED), 0.0, 1.0)
 	
 	if input_dir:
 		if running_fac > 0.0:
