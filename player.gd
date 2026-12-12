@@ -1,6 +1,9 @@
 extends CharacterBody3D
 class_name Player
 
+const HAND_IDLE = preload("res://hand_idle.png")
+const HAND_SLIDE = preload("res://hand_slide.png")
+
 const WALK_ACCEL = 8.0
 const WALK_SPEED = 3.5
 
@@ -12,6 +15,8 @@ const MOUSE_SENSITIVITY = 0.004
 
 var _pitch: float
 var _anim_t: float
+var _grounded_fac: float
+var _smoothed_direction: Vector3
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -21,6 +26,8 @@ func kick_enemy(enemy: Node3D):
 
 func _physics_process(delta: float) -> void:
 	
+	_grounded_fac = lerp(_grounded_fac, 1.0 if is_on_floor() else 0.0, 8.0 * delta)
+	
 	# gravity
 	velocity += get_gravity() * delta
 	
@@ -29,7 +36,10 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
 	
-	var running_fac: float = clamp(planar.normalized().dot(direction), 0.0, 1.0) * clamp((planar.length() + 0.5 - WALK_SPEED) / (RUN_SPEED - WALK_SPEED), 0.0, 1.0)
+	if direction:
+		_smoothed_direction = _smoothed_direction.lerp(direction, 8.0 * delta)
+	
+	var running_fac: float = clamp(planar.normalized().dot(_smoothed_direction) * 1.1 - 0.1, 0.0, 1.0) * clamp((planar.length() + 0.5 - WALK_SPEED) / (RUN_SPEED - WALK_SPEED), 0.0, 1.0)
 	
 	if input_dir:
 		if running_fac > 0.0:
@@ -49,25 +59,31 @@ func _physics_process(delta: float) -> void:
 	
 	# visual stuff
 	var speed_fac: float = min(1.0, max(0.0, Vector2(velocity.x, velocity.z).length()) / RUN_SPEED)
-	
-	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 40.0 * speed_fac, 5.0 * delta)
-	$SpeedLabel.text = str("Speed: ", snapped(planar.length(), 0.1))
+	_anim_t += delta * speed_fac
 	
 	# visually lean into turns, putting hands down on ground and stuff
-	var turning := transform.basis.x.dot(planar.normalized()) * speed_fac * running_fac
+	var turning := transform.basis.x.dot(planar.normalized()) * speed_fac * running_fac * _grounded_fac
 	
 	$HandLeft.offset_transform_position_ratio.x = turning * 0.24
 	$HandLeft.offset_transform_position_ratio.y = 0.4 - turning * (0.3 if turning < 0.0 else 0.1)
 	$HandLeft.offset_transform_rotation = min(0.0, turning * 0.8)
+	$HandLeft.texture = HAND_SLIDE if turning < -0.4 else HAND_IDLE
 	
 	$HandRight.offset_transform_position_ratio.x = turning * 0.24
 	$HandRight.offset_transform_position_ratio.y = 0.4 + turning * (0.3 if turning > 0.0 else 0.1)
 	$HandRight.offset_transform_rotation = max(0.0, turning * 0.8)
+	$HandRight.texture = HAND_SLIDE if turning > 0.4 else HAND_IDLE
 	
 	$CameraRoot.rotation.z = turning * 0.2
 	
-	# animate camera root with run bobbing
-	_anim_t += delta * speed_fac
+	# hands go out when jumping and up/down depending on vertical motion
+	$HandLeft.offset_transform_position_ratio.x  -= (1.0 - _grounded_fac) * 0.1
+	$HandLeft.offset_transform_position_ratio.y  += (1.0 - _grounded_fac) * 0.2 + velocity.y * 0.05
+	$HandRight.offset_transform_position_ratio.x += (1.0 - _grounded_fac) * 0.1
+	$HandRight.offset_transform_position_ratio.y += (1.0 - _grounded_fac) * 0.2 + velocity.y * 0.05
+	
+	# animate camera fov + run bobbing
+	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 40.0 * speed_fac, 5.0 * delta)
 	
 	if is_on_floor() and input_dir:
 		$CameraRoot.position.y = 1.5 + sin(_anim_t * 30.0) * 0.08
@@ -75,8 +91,8 @@ func _physics_process(delta: float) -> void:
 		$CameraRoot.position.y = lerp($CameraRoot.position.y, 1.5, 5.0 * delta)
 	
 	# animate hands with up-down
-	$HandLeft.offset_transform_position_ratio.y  += sin(_anim_t * 15.0) * speed_fac * 0.15 * min(1.0, 1.0 + turning * 2.0)
-	$HandRight.offset_transform_position_ratio.y -= sin(_anim_t * 15.0) * speed_fac * 0.15 * min(1.0, 1.0 - turning * 2.0)
+	$HandLeft.offset_transform_position_ratio.y  += sin(_anim_t * 15.0) * speed_fac * 0.15 * min(1.0, 1.0 + turning * 2.0) * _grounded_fac
+	$HandRight.offset_transform_position_ratio.y -= sin(_anim_t * 15.0) * speed_fac * 0.15 * min(1.0, 1.0 - turning * 2.0) * _grounded_fac
 
 func _input(event: InputEvent) -> void:
 	
