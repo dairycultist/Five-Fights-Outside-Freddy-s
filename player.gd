@@ -4,10 +4,7 @@ class_name Player
 const HAND_IDLE = preload("res://hand_idle.png")
 const HAND_SLIDE = preload("res://hand_slide.png")
 
-const WALK_ACCEL = 3.0
-const WALK_SPEED = 3.5
-
-const RUN_ACCEL = 1.2
+const RUN_ACCEL = 5.5
 const RUN_SPEED = 10.0
 
 const JUMP_SPEED = 5.5
@@ -41,18 +38,10 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
 	
-	if direction:
-		_smoothed_direction = _smoothed_direction.lerp(direction, 8.0 * delta)
-	
-	var running_fac: float = clamp(planar.normalized().dot(_smoothed_direction) * 1.3 - 0.3, 0.0, 1.0) * clamp((planar.length() + 0.5 - WALK_SPEED) / (RUN_SPEED - WALK_SPEED), 0.0, 1.0)
-	
-	if input_dir:
-		if running_fac > 0.0:
-			planar = planar.slerp(direction * RUN_SPEED, RUN_ACCEL * delta)
-		else:
-			planar = planar.lerp(direction * WALK_SPEED, WALK_ACCEL * delta)
-	elif is_on_floor():
-		planar = planar.lerp(Vector3.ZERO, WALK_ACCEL * delta)
+	if planar.normalized().dot(direction) > 0.1:
+		planar = planar.slerp(direction * RUN_SPEED, RUN_ACCEL * delta)
+	else:
+		planar = planar.lerp(direction * RUN_SPEED, RUN_ACCEL * delta)
 	
 	velocity.x = planar.x
 	velocity.z = planar.z
@@ -67,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	_anim_t += delta * speed_fac
 	
 	# visually lean into turns, putting hands down on ground and stuff
-	var turning := transform.basis.x.dot(planar.normalized()) * speed_fac * running_fac * _grounded_fac
+	var turning := transform.basis.x.dot(planar.normalized()) * speed_fac * _grounded_fac
 	
 	$HandLeft.offset_transform_position_ratio.x = turning * 0.24
 	$HandLeft.offset_transform_position_ratio.y = 0.4 - turning * (0.3 if turning < 0.0 else 0.1)
@@ -79,16 +68,28 @@ func _physics_process(delta: float) -> void:
 	$HandRight.offset_transform_rotation = max(0.0, turning * 0.8)
 	$HandRight.texture = HAND_SLIDE if turning > 0.4 else HAND_IDLE
 	
-	$CameraRoot.rotation.z = turning * 0.2
+	$CameraRoot.rotation.z = turning * 0.1
 	
-	# hands go out when jumping and up/down depending on vertical motion
+	# hands go out when jumping; hands go down then quickly up while flailing out grasping the air, then when you land they lurch down before lerping back up
+	var is_jump := 0.0 if is_on_floor() else 1.0
+	var jump_anim := 0.0 if is_on_floor() else (1.0 - velocity.y / JUMP_SPEED)
+	const jump_anim_speed := 0.15
+	var jump_anim_fac := jump_anim_speed * jump_anim / (jump_anim_speed * jump_anim + 1.0)
+	
 	$HandLeft.offset_transform_position_ratio.x  -= (1.0 - _grounded_fac) * 0.1
-	$HandLeft.offset_transform_position_ratio.y  += (1.0 - _grounded_fac) * 0.2 + velocity.y * 0.05
+	$HandLeft.offset_transform_position_ratio.y  += (1.0 - _grounded_fac) * 0.3 + 0.3 * is_jump - sqrt(jump_anim_fac) * 2.0
 	$HandRight.offset_transform_position_ratio.x += (1.0 - _grounded_fac) * 0.1
-	$HandRight.offset_transform_position_ratio.y += (1.0 - _grounded_fac) * 0.2 + velocity.y * 0.05
+	$HandRight.offset_transform_position_ratio.y += (1.0 - _grounded_fac) * 0.3 + 0.3 * is_jump - sqrt(jump_anim_fac) * 2.0
+	
+	$HandLeft.offset_transform_position_ratio.x += (sin(jump_anim * 4.0) + 1.0) * 0.6 * jump_anim_fac
+	$HandLeft.offset_transform_position_ratio.y -= (cos(jump_anim * 4.0) + 1.0) * 0.6 * jump_anim_fac
+	$HandLeft.offset_transform_rotation         += (sin(jump_anim * 4.0) + 1.0) * 0.9 * jump_anim_fac
+	$HandRight.offset_transform_position_ratio.x -= (cos(jump_anim * 4.0) + 1.0) * 0.6 * jump_anim_fac
+	$HandRight.offset_transform_position_ratio.y += (sin(jump_anim * 4.0) - 1.0) * 0.6 * jump_anim_fac
+	$HandRight.offset_transform_rotation         -= (cos(jump_anim * 4.0) + 1.0) * 0.9 * jump_anim_fac
 	
 	# animate camera fov + run bobbing
-	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 40.0 * speed_fac, 5.0 * delta)
+	$CameraRoot.fov = lerp($CameraRoot.fov, 90.0 + 20.0 * speed_fac, 5.0 * delta)
 	
 	if is_on_floor() and input_dir:
 		$CameraRoot.position.y = 1.5 + sin(_anim_t * 30.0) * 0.08
